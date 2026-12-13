@@ -145,6 +145,12 @@ h2 {
   margin: 20px 0 8px;
 }
 
+.by {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
 .sub {
   color: var(--muted);
   margin: 0 0 16px;
@@ -528,6 +534,7 @@ input:focus-visible,
       <aside class="side" aria-label="Map controls">
         <button class="grab" id="grab" type="button" aria-expanded="false" aria-label="Show controls"></button>
         <h1>URI Building Atlas</h1>
+        <p class="by">By Aidan Paplauskas · HPR 100</p>
         <p class="sub" id="intro"></p>
 
         <h2>Map mode</h2>
@@ -582,7 +589,7 @@ input:focus-visible,
       </aside>
 
       <main class="mapwrap">
-        <div class="maptitle">URI Building Atlas</div>
+        <div class="maptitle">URI Building Atlas<small>By Aidan Paplauskas</small></div>
         <div
           id="map"
           role="application"
@@ -658,6 +665,18 @@ label {
   font-size: 22px;
 }
 
+.maptitle small {
+  display: block;
+  margin-top: 4px;
+  font: 500 11.5px/1 var(--font-ui);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.maptitle {
+  border-radius: 14px;
+}
+
 /* bottom sheet */
 .side {
   position: fixed;
@@ -727,6 +746,7 @@ label {
 .side:not(.open) h1,
 .side:not(.open) h2,
 .side:not(.open) .sub,
+.side:not(.open) .by,
 .side:not(.open) .hint,
 .side:not(.open) .credit,
 .side:not(.open) .row,
@@ -4036,6 +4056,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     document.getElementById("unmapped"),
     document.getElementById("unP"),
     side.querySelector("h1"),
+    side.querySelector(".by"),
     document.getElementById("intro"),
     side.querySelector(".credit"),
   ].forEach((node) => node && side.appendChild(node));
